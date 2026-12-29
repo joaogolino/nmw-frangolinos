@@ -2265,12 +2265,13 @@ var RUNW={l:'A',n:'Aquecimento',groups:[{items:[{t:'5:00 bike leve'}]},{g:'1 sé
 // segunda
 var sq=P([[4,'225 a 235'],[4,'230 a 240'],[4,'235 a 250'],[3,'205 a 215'],[4,'240 a 255'],[4,'245 a 260']]);
 var bs=P([[3,'8 a 10',8,10],[3,'8 a 10',8,10],[3,'8 a 10',8,10],[2,'8 a 10',8,10],[3,'6 a 8',6,8],[3,'6 a 8',6,8]]);
-var sp=P([[6,'12,5 m',152,'1:30'],[6,'12,5 m',177,'1:30'],[6,'12,5 m',202,'2:00'],[4,'12,5 m',152,'1:30'],[4,'25 m',177,'2:00'],[4,'25 m',202,'2:30']]);
-var core=P([2,3,3,2,3,3]);
-var seg={id:'seg',short:'SEG',name:'Segunda',focus:'Força de perna + sled push',blocks:[
+var sp=P([[6,'12,5 m',202,'2:00'],[7,'12,5 m',202,'2:00'],[4,'25 m',202,'2:30'],[4,'12,5 m',202,'2:00'],[5,'25 m',202,'2:30'],[3,'50 m',202,'3:00']]);
+var core=2, sf=P([3,3,3,2,3,3]);
+var seg={id:'seg',short:'SEG',name:'Segunda',focus:'Agachamento + stiff + sled push',blocks:[
 {l:'A',n:'Flexibilidade',items:FLEX_A},PREP,
 {l:'C',n:'Força',items:[
 {t:'Back squat — '+sq[0]+' × 5 a 6 @ '+sq[1]+' lb ao mpp (2 a 3 RIR)',rest:'Pausa 2:00',sets:S(sq[0],6),repRange:[5,6]},
+{t:'Stiff com barra — '+sf+' × 6 a 8 ao mpp (2 a 3 RIR)',rest:'Pausa 1:30',sets:S(sf,8),repRange:[6,8]},
 {t:'Bulgarian split squat com halteres — '+bs[0]+' × '+bs[1]+' cada perna ao mpp (2 RIR)',rest:'Pausa 1:30',sets:S(bs[0],bs[3]),repRange:[bs[2],bs[3]]}]},
 {l:'D',n:'Sled push',items:[{t:sp[0]+' × '+sp[1]+' @ '+sp[2]+' kg com o trenó',rest:'Pausa '+sp[3],log:1}]},
 {l:'E',n:'Abdômen',groups:[{g:core+' séries',items:[{t:'0:30 hollow hold'},{t:'0:30/0:30 prancha lateral'}]}]}]};
@@ -2303,22 +2304,21 @@ var qui={id:'qui',short:'QUI',name:'Quinta',focus:'Corrida curta + limiar na bik
 {l:'C',n:'Bike — limiar',meta:bk[0]+' séries',SEQ:{r:bk[0],segs:[['Limiar',bk[1]],['Leve',120]]},groups:[{g:bk[0]+' séries',items:[{t:(bk[1]/60)+':00 @ 160 a 170 bpm',d:'Bike erg ou air bike.'},{t:'2:00 leve'}]}],logs:['Watts médios']},
 {l:'D',n:'Abdômen',groups:[{g:'2 séries',items:[{t:'12/12 pallof press com elástico'},{t:'10 a 12 v-ups'}]}]}]};
 // sexta
-var pc=P([[4,'185 a 195'],[4,'185 a 200'],[5,'190 a 200'],[3,'175 a 185'],[5,'195 a 205'],[5,'200 a 210']]);
-var ht=P([[4,'6 a 8'],[4,'6 a 8'],[4,'6 a 8'],[3,'6 a 8'],[4,'5 a 6'],[4,'5 a 6']]);
-var hr=ht[1]=='6 a 8'?[6,8]:[5,6], lc=P([3,3,3,2,3,3]);
-var sl=P([[5,'12,5 m',128,'1:30'],[6,'12,5 m',128,'1:30'],[5,'12,5 m',153,'1:30'],[4,'12,5 m',103,'1:30'],[4,'25 m',128,'2:00'],[4,'25 m',153,'2:00']]);
+var pc=P([[4,'210 a 220'],[5,'215 a 225'],[5,'220 a 230'],[3,'205 a 215'],[5,'225 a 235'],[5,'225 a 235']]);
+var dl=P([4,4,4,3,4,4]), lc=P([3,3,3,2,3,3]);
+var sl=P([[5,'12,5 m',153,'1:30'],[6,'12,5 m',153,'1:30'],[4,'25 m',153,'2:00'],[4,'12,5 m',153,'1:30'],[5,'25 m',153,'2:00'],[3,'50 m',153,'3:00']]);
 var fc=P([[4,50],[5,50],[4,75],[3,50],[4,100],[5,100]]);
-var sex={id:'sex',short:'SEX',name:'Sexta',focus:'Potência + posterior + sled pull + farmers',blocks:[
+var sex={id:'sex',short:'SEX',name:'Sexta',focus:'Power clean + deadlift + sled pull + farmers',blocks:[
 {l:'A',n:'Flexibilidade',items:FLEX_A},PREP,
 {l:'C',n:'Potência',items:[{t:'Power clean — '+pc[0]+' × 2 @ '+pc[1]+' lb',d:'Solte a barra entre as reps.',rest:'Pausa 1:30',sets:S(pc[0],2)}]},
 {l:'D',n:'Força',items:[
-{t:'Hip thrust com barra — '+ht[0]+' × '+ht[1]+' ao mpp (2 RIR)',rest:'Pausa 1:30',sets:S(ht[0],hr[1]),repRange:hr},
+{t:'Deadlift — '+dl+' × 5 a 6 ao mpp (2 a 3 RIR)',rest:'Pausa 2:00',sets:S(dl,6),repRange:[5,6]},
 {t:'Rower leg curl — '+lc+' × 10 a 12',d:'Calcanhares no carrinho do remo, quadril elevado. Puxa o carrinho até o glúteo e volta devagar.',rest:'Pausa 1:00',sets:S(lc,12),repRange:[10,12]}]},
-{l:'E',n:'Sled pull',items:[{t:sl[0]+' × '+sl[1]+' @ '+sl[2]+' kg com o trenó',d:'Coluna neutra. Puxe com as pernas e o quadril, sem arredondar a lombar.',rest:'Pausa '+sl[3],log:1}]},
+{l:'E',n:'Sled pull',items:[{t:sl[0]+' × '+sl[1]+' @ '+sl[2]+' kg com o trenó',rest:'Pausa '+sl[3],log:1}]},
 {l:'F',n:'Farmers carry na subida',items:[{t:fc[0]+' × '+fc[1]+' m @ 2 × 32 kg',rest:'Pausa 1:15',log:1}]}]};
 // sabado
 var lead=P([2.5,2.7,1,2.5,1.3,1.6]), mix=P([0,0,1,0,1,1]), rp=P([0,0,'4:50 a 5:00',0,'4:45 a 4:55','4:40 a 4:50']);
-var st=['12,5 m de sled push @ 152 kg','20 m de burpee broad jump','25 m de sandbag lunge @ '+(w>=5?30:20)+' kg','20 wall balls @ 9 kg'];
+var st=['12,5 m de sled push @ 202 kg','20 m de burpee broad jump','25 m de sandbag lunge @ '+(w>=5?30:20)+' kg','20 wall balls @ 9 kg'];
 var sabB=[RUNW,{l:'B',n:'Corrida',items:[{t:km(lead)+' leve',d:EASY}],logs:['Tempo da corrida']}];
 if(w==1)sabB.push({l:'C',n:'Teste de lunge',items:[{t:'Pausa 5:00 depois da corrida'},{t:'100 m de sandbag lunge @ 30 kg, por tempo'}],logs:['Tempo']});
 if(w==2)sabB.push({l:'C',n:'Estações',meta:'3 séries',groups:[{g:'3 séries',items:[{t:'20 m de burpee broad jump'},{t:'25 m de sandbag lunge @ 20 kg'},{t:'15 wall balls @ 9 kg'},{t:'Pausa 1:30'}]}],logs:['Tempo total']});
@@ -3271,7 +3271,7 @@ st()[sid]=arr; save(); refreshVol(sid); refreshTargets(sid); syncDay(sid.split('
 var HIDAT=0;
 document.addEventListener('visibilitychange',function(){ if(document.hidden){ HIDAT=Date.now(); return; } if(isoOf(new Date())!==TODAY){ location.reload(); return; } if(HIDAT && Date.now()-HIDAT>30*60000 && S.day!==TODAY){ S.day=TODAY; save(); render(); } });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ pull(); if(S.tab==='treino') loadRes(S.day,true); } else if(Object.keys(RESQ).length){ flushRes(); } });
-var APP_VER='2026-12-29a';
+var APP_VER='2026-12-29b';
 (function checkVer(){ try{ fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var APP_VER='([^']+)'/); if(m && m[1]!==APP_VER){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} })();
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var APP_VER='([^']+)'/); if(m && m[1]!==APP_VER) location.replace(location.pathname+'?v='+m[1]); }).catch(function(){}); } });
 render();
