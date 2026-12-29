@@ -2267,12 +2267,12 @@ var RUNW={l:'A',n:'Aquecimento',groups:[{items:[{t:'5:00 bike leve'}]},{g:'1 sé
 var sq=P([[4,'225 a 235'],[4,'230 a 240'],[4,'235 a 250'],[4,'235 a 250'],[4,'240 a 255'],[4,'245 a 260']]);
 var bs=P([[3,'8 a 10',8,10],[3,'8 a 10',8,10],[3,'8 a 10',8,10],[3,'8 a 10',8,10],[3,'6 a 8',6,8],[3,'6 a 8',6,8]]);
 var sp=P([[6,'12,5 m',202,'2:00'],[7,'12,5 m',202,'2:00'],[4,'25 m',202,'2:00'],[5,'25 m',202,'2:00'],[6,'25 m',202,'2:00'],[3,'50 m',202,'2:00']]);
-var core=2, sf=P([3,3,3,3,3,3]);
+var core=2, sf=3, sk=P(['270 a 290','275 a 295','280 a 300','280 a 300','285 a 310','290 a 315']);
 var seg={id:'seg',short:'SEG',name:'Segunda',focus:'Agachamento + stiff + sled push',blocks:[
 {l:'A',n:'Flexibilidade',items:FLEX_A},PREP,
 {l:'C',n:'Força',items:[
 {t:'Back squat — '+sq[0]+' × 5 a 6 @ '+sq[1]+' lb ao mpp (2 a 3 RIR)',rest:'Pausa 2:00',sets:S(sq[0],6),repRange:[5,6]},
-{t:'Stiff com barra — '+sf+' × 6 a 8 ao mpp (2 a 3 RIR)',rest:'Pausa 1:30',sets:S(sf,8),repRange:[6,8]},
+{t:'Stiff com barra — '+sf+' × 6 a 8 @ '+sk+' lb ao mpp (2 a 3 RIR)',rest:'Pausa 1:30',sets:S(sf,8),repRange:[6,8]},
 {t:'Bulgarian split squat com halteres — '+bs[0]+' × '+bs[1]+' cada perna ao mpp (2 RIR)',rest:'Pausa 1:30',sets:S(bs[0],bs[3]),repRange:[bs[2],bs[3]]}]},
 {l:'D',n:'Sled push',items:[{t:sp[0]+' × '+sp[1]+' @ '+sp[2]+' kg com o trenó',rest:'Pausa '+sp[3],log:1}]},
 {l:'E',n:'Abdômen',groups:[{g:core+' séries',items:[{t:'0:30 hollow hold'},{t:'0:30/0:30 prancha lateral'}]}]}]};
@@ -2308,14 +2308,14 @@ var qui={id:'qui',short:'QUI',name:'Quinta',focus:'Corrida curta + limiar na bik
 {l:'D',n:'Abdômen',groups:[{g:'2 séries',items:[{t:'12/12 pallof press com elástico'},{t:'10 a 12 v-ups'}]}]}]};
 // sexta
 var pc=P([[4,'205 a 215'],[5,'205 a 215'],[5,'210 a 220'],[5,'210 a 220'],[5,'215 a 225'],[5,'215 a 225']]);
-var dl=P([4,4,4,4,4,4]), lc=4;
+var dl=4, dk=P(['315 a 335','320 a 340','325 a 345','325 a 345','330 a 350','335 a 355']), lc=4;
 var sl=P([[5,'12,5 m',153,'1:30'],[6,'12,5 m',153,'1:30'],[4,'25 m',153,'2:00'],[5,'25 m',153,'2:00'],[6,'25 m',153,'2:00'],[3,'50 m',153,'2:00']]);
 var fc=P([[4,50],[5,50],[4,75],[5,75],[4,100],[5,100]]);
 var sex={id:'sex',short:'SEX',name:'Sexta',focus:'Power clean + deadlift + sled pull + farmers',blocks:[
 {l:'A',n:'Flexibilidade',items:FLEX_A},PREP2,
 {l:'C',n:'Potência',items:[{t:'Power clean — '+pc[0]+' × 2 a 3 @ '+pc[1]+' lb ao mpp',d:'Solte a barra entre as reps.',rest:'Pausa 1:30',sets:S(pc[0],3),repRange:[2,3]}]},
 {l:'D',n:'Força',items:[
-{t:'Deadlift — '+dl+' × 5 a 6 ao mpp (2 a 3 RIR)',rest:'Pausa 2:00',sets:S(dl,6),repRange:[5,6]},
+{t:'Deadlift — '+dl+' × 5 a 6 @ '+dk+' lb ao mpp (2 a 3 RIR)',rest:'Pausa 2:00',sets:S(dl,6),repRange:[5,6]},
 {t:'Rower leg curl — '+lc+' × 10 a 12',d:'Calcanhares no carrinho do remo, quadril elevado. Puxa o carrinho até o glúteo e volta devagar.',rest:'Pausa 1:00',sets:S(lc,12),repRange:[10,12]}]},
 {l:'E',n:'Sled pull',items:[{t:sl[0]+' × '+sl[1]+' @ '+sl[2]+' kg com o trenó',rest:'Pausa '+sl[3],log:1}]},
 {l:'F',n:'Farmers carry na subida',items:[{t:fc[0]+' × '+fc[1]+' m @ 2 × 32 kg',rest:'Pausa 1:15',log:1}]},
@@ -3276,7 +3276,7 @@ st()[sid]=arr; save(); refreshVol(sid); refreshTargets(sid); syncDay(sid.split('
 var HIDAT=0;
 document.addEventListener('visibilitychange',function(){ if(document.hidden){ HIDAT=Date.now(); return; } if(isoOf(new Date())!==TODAY){ location.reload(); return; } if(HIDAT && Date.now()-HIDAT>30*60000 && S.day!==TODAY){ S.day=TODAY; save(); render(); } });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ pull(); if(S.tab==='treino') loadRes(S.day,true); } else if(Object.keys(RESQ).length){ flushRes(); } });
-var APP_VER='2026-12-29d';
+var APP_VER='2026-12-29e';
 (function checkVer(){ try{ fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var APP_VER='([^']+)'/); if(m && m[1]!==APP_VER){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} })();
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var APP_VER='([^']+)'/); if(m && m[1]!==APP_VER) location.replace(location.pathname+'?v='+m[1]); }).catch(function(){}); } });
 render();
