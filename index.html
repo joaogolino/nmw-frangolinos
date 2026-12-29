@@ -2257,7 +2257,7 @@ var PROGRAMS_ATH={'2026-11-09':{'Daniel':WEEK9_DANIEL}};
 /* João: base de corrida para HYROX, 6 semanas (04/01 a 14/02/2027) */
 function baseJoao(w){
 var i=w-1, P=function(a){return a[i]};
-var EASY='5:45 a 6:15/km. Dá pra conversar em frases inteiras.';
+var EASY='Dá pra conversar em frases inteiras.', ER={thr:1,band:[1.20,1.30],k:'leve'};
 function km(x){return String(x).replace('.',',')+' km'}
 function S(n,r){var a=[];for(var k=0;k<n;k++)a.push(r);return a}
 var PREP={l:'B',n:'Aquecimento geral',groups:[{items:[{t:'5:00 bike leve'}]},{g:'2 séries',items:[{t:'12/12 clamshell com quadril elevado'},{t:'12/12 ponte unilateral'},{t:'12/12 panturrilha em pé, uma perna'},{t:'15 elevações de ponta do pé, costas na parede',d:'Joelhos estendidos, puxa a ponta do pé pra cima.'}]}]};
@@ -2281,7 +2281,7 @@ var seg={id:'seg',short:'SEG',name:'Segunda',focus:'Agachamento + stiff + sled p
 var rw=P([[5,120,'2:00','1:45 a 1:48/500 m (278 a 302 W)',120],[6,120,'2:00','1:45 a 1:48/500 m (278 a 302 W)',120],[5,180,'3:00','1:47 a 1:50/500 m (263 a 286 W)',150],[5,180,'3:00','1:46 a 1:49/500 m (270 a 294 W)',150],[6,180,'3:00','1:46 a 1:49/500 m (270 a 294 W)',150],[6,180,'3:00','1:45 a 1:48/500 m (278 a 302 W)',150]]);
 var rs=rw[4]==150?'2:30':'2:00';
 var ter={id:'ter',short:'TER',name:'Terça',focus:'Corrida leve + remo intervalado',blocks:[RUNW,
-{l:'B',n:'Corrida',items:[{t:km(P([2,2,2.2,2.5,2.7,3]))+' leve',d:EASY}],logs:['Tempo da corrida']},
+{l:'B',n:'Corrida',items:[{t:km(P([2,2,2.2,2.5,2.7,3]))+' leve',d:EASY,R:ER}],logs:['Tempo da corrida']},
 {l:'C',n:'Remo — VO2',meta:rw[0]+' séries',SEQ:{r:rw[0],segs:[['Forte',rw[1]],['Leve',rw[4]]]},groups:[{g:rw[0]+' séries',items:[{t:rw[2]+' @ '+rw[3]},{t:rs+' leve'}]}],logs:['Watts médios']},
 {l:'D',n:'Volta à calma',items:[{t:'3:00 remo leve'}]},
 {l:'E',n:'Abdômen',groups:[{g:'2 séries',items:[{t:'0:45 prancha no cotovelo'},{t:'15/15 side v-up'}]}]}]};
@@ -2304,7 +2304,7 @@ wb?{l:'F',n:'Wall ball',items:[{t:wb[0]+' × '+wb[1]+' wall balls @ 9 kg',rest:'
 // quinta
 var bk=P([[2,480],[3,480],[3,480],[3,540],[3,600],[3,600]]);
 var qui={id:'qui',short:'QUI',name:'Quinta',focus:'Corrida curta + limiar na bike',blocks:[RUNW,
-{l:'B',n:'Corrida',items:[{t:km(P([1.5,1.8,2,2.2,2.5,2.7]))+' leve',d:EASY}],logs:['Tempo da corrida']},
+{l:'B',n:'Corrida',items:[{t:km(P([1.5,1.8,2,2.2,2.5,2.7]))+' leve',d:EASY,R:ER}],logs:['Tempo da corrida']},
 {l:'C',n:'Bike — limiar',meta:bk[0]+' séries',SEQ:{r:bk[0],segs:[['Limiar',bk[1]],['Leve',120]]},groups:[{g:bk[0]+' séries',items:[{t:(bk[1]/60)+':00 @ 160 a 170 bpm',d:'Bike erg ou air bike.'},{t:'2:00 leve'}]}],logs:['Watts médios']},
 {l:'D',n:'Abdômen',groups:[{g:'2 séries',items:[{t:'12/12 pallof press com elástico'},{t:'10 a 12 v-ups'}]}]}]};
 // sexta
@@ -2324,7 +2324,7 @@ var sex={id:'sex',short:'SEX',name:'Sexta',focus:'Power clean + deadlift + sled 
 // sabado
 var lead=P([2.5,2.7,0.9,2.9,1.1,1.4]), mix=P([0,0,1,0,1,1]), rp=P([0,0,'4:50 a 5:00',0,'4:45 a 4:55','4:40 a 4:50']);
 var st=['12,5 m de sled push @ 202 kg','20 m de burpee broad jump','25 m de sandbag lunge @ '+(w>=5?30:20)+' kg','20 wall balls @ 9 kg'];
-var sabB=[RUNW,{l:'B',n:'Corrida',items:[{t:km(lead)+' leve',d:EASY}],logs:['Tempo da corrida']}];
+var sabB=[RUNW,{l:'B',n:'Corrida',items:[{t:km(lead)+' leve',d:EASY,R:ER}],logs:['Tempo da corrida']}];
 if(w==1)sabB.push({l:'C',n:'Teste de lunge',items:[{t:'Pausa 5:00 depois da corrida'},{t:'100 m de sandbag lunge @ 30 kg, por tempo'}],logs:['Tempo']});
 if(w==2)sabB.push({l:'C',n:'Estações',meta:'3 séries',groups:[{g:'3 séries',items:[{t:'20 m de burpee broad jump'},{t:'25 m de sandbag lunge @ 20 kg'},{t:'15 wall balls @ 9 kg'},{t:'Pausa 1:30'}]}],logs:['Tempo total']});
 if(mix)sabB.push({l:'C',n:'Corrida depois das estações',meta:'4 blocos · pausa 1:30 entre eles',groups:st.map(function(x,k){return{g:'Bloco '+(k+1),items:[{t:x},{t:'500 m de corrida @ '+rp+'/km'}]}}),logs:['Tempo dos 4 trechos de 500 m']});
@@ -3284,7 +3284,7 @@ st()[sid]=arr; save(); refreshVol(sid); refreshTargets(sid); syncDay(sid.split('
 var HIDAT=0;
 document.addEventListener('visibilitychange',function(){ if(document.hidden){ HIDAT=Date.now(); return; } if(isoOf(new Date())!==TODAY){ location.reload(); return; } if(HIDAT && Date.now()-HIDAT>30*60000 && S.day!==TODAY){ S.day=TODAY; save(); render(); } });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ pull(); if(S.tab==='treino') loadRes(S.day,true); } else if(Object.keys(RESQ).length){ flushRes(); } });
-var APP_VER='2026-12-29g';
+var APP_VER='2026-12-29h';
 (function checkVer(){ try{ fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var APP_VER='([^']+)'/); if(m && m[1]!==APP_VER){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} })();
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var APP_VER='([^']+)'/); if(m && m[1]!==APP_VER) location.replace(location.pathname+'?v='+m[1]); }).catch(function(){}); } });
 render();
