@@ -2297,7 +2297,7 @@ var qua={id:'qua',short:'QUA',name:'Quarta',focus:'Superiores + ski + wall ball'
 {l:'D',n:'Superset 2',meta:ro+' séries',items:[
 {t:'Remada com halter apoiado no banco — '+ro+' × 10 a 12 cada braço ao mpp (2 RIR)',d:'Escápula fecha antes de o cotovelo dobrar.',sets:S(ro,12),repRange:[10,12]},
 {t:'Dumbbell bench press — '+ro+' × 8 a 10 ao mpp (2 RIR)',rest:'Pausa 1:15',sets:S(ro,10),repRange:[8,10]}]},
-{l:'E',n:'SkiErg — tiros',meta:ski+' séries',SEQ:{r:ski,segs:[['Forte',30],['Leve',90]]},groups:[{g:ski+' séries',items:[{t:'0:30 no ritmo do teste de 3 min, ou até 3 s/500 m mais rápido'},{t:'1:30 leve'}]}],logs:['Ritmo médio /500 m']},
+{l:'E',n:'SkiErg — tiros',meta:ski+' séries',SEQ:{r:ski,segs:[['Forte',30],['Leve',90]]},groups:[{g:ski+' séries',items:[{t:'0:30 no ritmo alvo',Sk:{t:'3 min ski',lo:-3,hi:0}},{t:'1:30 leve'}]}],logs:['Ritmo médio /500 m']},
 wb?{l:'F',n:'Wall ball',items:[{t:wb[0]+' × '+wb[1]+' wall balls @ 9 kg',rest:'Pausa 1:00'}]}
 :{l:'F',n:'Teste de wall ball',items:[{t:'Máximo de reps sem parar, até 100 @ 9 kg'}],logs:['Reps']},
 {l:'G',n:'Abdômen',groups:[{g:'2 séries',items:[{t:'10 a 12 strict toes to bar'},{t:'20 hollow rocks'}]}]}]};
@@ -2459,6 +2459,12 @@ if(!rb) return '<div class="missing">Sem teste de remo anotado para '+esc(S.athl
 var a=fmtPace(rb.p*R.lo), b=fmtPace(rb.p*R.hi);
 return '<div class="loads num"><div class="load"><b>'+(a===b?a:a+'–'+b)+'</b><small>/500 m'+(R.k?' · '+esc(R.k):'')+'</small></div><span class="loadbase">Base: '+esc(rb.src)+'</span></div>';
 }
+function skiHTML(K){
+var t=findTest(K.t||'3 min ski'), v=t&&t.v[S.athlete], r=v?rowLead(v):null, p=r?(r.t||180/r.d*500):null;
+if(!p) return '<div class="missing">Sem teste de '+esc(K.t||'3 min ski')+' anotado para '+esc(S.athlete)+'. <button type="button" data-goto="testes">Anotar teste</button></div>';
+var a=fmtPace(p+(K.lo||0)), b=fmtPace(p+(K.hi||0));
+return '<div class="loads num"><div class="load"><b>'+(a===b?a:a+'\u2013'+b)+'</b><small>/500 m \u00b7 alvo</small></div><span class="loadbase">Base: '+esc(K.t||'3 min ski')+' a '+fmtPace(p)+'/500 m</span></div>';
+}
 function gymHTML(G){
 var t=findTest(G.t), raw=t&&t.v[S.athlete]?String(t.v[S.athlete]).replace(',','.'):'', v=raw?parseFloat(raw):null;
 if(!v||isNaN(v)) return '<div class="missing">Sem teste de '+esc(G.t)+' para '+esc(S.athlete)+'. Fa\u00e7a s\u00e9ries curtas, bem longe da falha. <button type="button" data-goto="testes">Anotar teste</button></div>';
@@ -2500,6 +2506,7 @@ if(it.L) h+=loadHTML(it.L,it,id);
 if(it.R) h+=runHTML(it.R);
 if(it.G) h+=gymHTML(it.G);
 if(it.Rw) h+=rowHTML(it.Rw);
+if(it.Sk) h+=skiHTML(it.Sk);
 var coachAll=S.auth&&S.auth.athlete===COACH&&S.athlete===COACH;
 (it.notes||[]).forEach(function(n){
 if(n.w!==S.athlete && !coachAll) return;
@@ -3277,7 +3284,7 @@ st()[sid]=arr; save(); refreshVol(sid); refreshTargets(sid); syncDay(sid.split('
 var HIDAT=0;
 document.addEventListener('visibilitychange',function(){ if(document.hidden){ HIDAT=Date.now(); return; } if(isoOf(new Date())!==TODAY){ location.reload(); return; } if(HIDAT && Date.now()-HIDAT>30*60000 && S.day!==TODAY){ S.day=TODAY; save(); render(); } });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ pull(); if(S.tab==='treino') loadRes(S.day,true); } else if(Object.keys(RESQ).length){ flushRes(); } });
-var APP_VER='2026-12-29f';
+var APP_VER='2026-12-29g';
 (function checkVer(){ try{ fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var APP_VER='([^']+)'/); if(m && m[1]!==APP_VER){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} })();
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var APP_VER='([^']+)'/); if(m && m[1]!==APP_VER) location.replace(location.pathname+'?v='+m[1]); }).catch(function(){}); } });
 render();
