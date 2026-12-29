@@ -2260,13 +2260,14 @@ var EASY='5:45 a 6:15/km. Dá pra conversar em frases inteiras.';
 function km(x){return String(x).replace('.',',')+' km'}
 function S(n,r){var a=[];for(var k=0;k<n;k++)a.push(r);return a}
 var PREP={l:'B',n:'Aquecimento geral',groups:[{items:[{t:'5:00 bike leve'}]},{g:'2 séries',items:[{t:'12/12 clamshell com quadril elevado'},{t:'12/12 ponte unilateral'},{t:'12/12 panturrilha em pé, uma perna'},{t:'15 elevações de ponta do pé, costas na parede',d:'Joelhos estendidos, puxa a ponta do pé pra cima.'}]}]};
+var PREP2={l:'B',n:'Aquecimento geral',groups:[{items:[{t:'3:00 remo leve'}]},{g:'2 séries',items:[{t:'12/12 extensão de quadril com miniband'},{t:'12/12 flexão de quadril com miniband'},{t:'15 leg curl deitado com miniband'},{t:'15/15 panturrilha unilateral com joelho flexionado'}]}]};
 var PREPUP={l:'B',n:'Aquecimento geral',groups:[{items:[{t:'3:00 SkiErg leve'}]},{g:'2 séries',items:[{t:'10 scap pull ups'},{t:'10 ring rows'},{t:'15 band pull apart'}]}]};
 var RUNW={l:'A',n:'Aquecimento',groups:[{items:[{t:'5:00 bike leve'}]},{g:'1 série',items:[{t:'10/10 mobilidade de tornozelo na caixa',d:'Sem tirar o calcanhar do apoio.'},{t:'10/10 balanço de perna pra frente e pra trás'},{t:'20 pogo hops'}]}]};
 // segunda
-var sq=P([[4,'225 a 235'],[4,'230 a 240'],[4,'235 a 250'],[3,'205 a 215'],[4,'240 a 255'],[4,'245 a 260']]);
-var bs=P([[3,'8 a 10',8,10],[3,'8 a 10',8,10],[3,'8 a 10',8,10],[2,'8 a 10',8,10],[3,'6 a 8',6,8],[3,'6 a 8',6,8]]);
-var sp=P([[6,'12,5 m',202,'2:00'],[7,'12,5 m',202,'2:00'],[4,'25 m',202,'2:30'],[4,'12,5 m',202,'2:00'],[5,'25 m',202,'2:30'],[3,'50 m',202,'3:00']]);
-var core=2, sf=P([3,3,3,2,3,3]);
+var sq=P([[4,'225 a 235'],[4,'230 a 240'],[4,'235 a 250'],[4,'235 a 250'],[4,'240 a 255'],[4,'245 a 260']]);
+var bs=P([[3,'8 a 10',8,10],[3,'8 a 10',8,10],[3,'8 a 10',8,10],[3,'8 a 10',8,10],[3,'6 a 8',6,8],[3,'6 a 8',6,8]]);
+var sp=P([[6,'12,5 m',202,'2:00'],[7,'12,5 m',202,'2:00'],[4,'25 m',202,'2:00'],[5,'25 m',202,'2:00'],[6,'25 m',202,'2:00'],[3,'50 m',202,'2:00']]);
+var core=2, sf=P([3,3,3,3,3,3]);
 var seg={id:'seg',short:'SEG',name:'Segunda',focus:'Agachamento + stiff + sled push',blocks:[
 {l:'A',n:'Flexibilidade',items:FLEX_A},PREP,
 {l:'C',n:'Força',items:[
@@ -2276,16 +2277,17 @@ var seg={id:'seg',short:'SEG',name:'Segunda',focus:'Agachamento + stiff + sled p
 {l:'D',n:'Sled push',items:[{t:sp[0]+' × '+sp[1]+' @ '+sp[2]+' kg com o trenó',rest:'Pausa '+sp[3],log:1}]},
 {l:'E',n:'Abdômen',groups:[{g:core+' séries',items:[{t:'0:30 hollow hold'},{t:'0:30/0:30 prancha lateral'}]}]}]};
 // terca
-var rw=P([[5,120,'2:00','1:45 a 1:48',120],[6,120,'2:00','1:45 a 1:48',120],[5,180,'3:00','1:47 a 1:50',150],[4,120,'2:00','1:45 a 1:48',120],[5,180,'3:00','1:46 a 1:49',150],[6,180,'3:00','1:46 a 1:49',150]]);
+var rw=P([[5,120,'2:00','1:45 a 1:48/500 m (278 a 302 W)',120],[6,120,'2:00','1:45 a 1:48/500 m (278 a 302 W)',120],[5,180,'3:00','1:47 a 1:50/500 m (263 a 286 W)',150],[5,180,'3:00','1:46 a 1:49/500 m (270 a 294 W)',150],[6,180,'3:00','1:46 a 1:49/500 m (270 a 294 W)',150],[6,180,'3:00','1:45 a 1:48/500 m (278 a 302 W)',150]]);
 var rs=rw[4]==150?'2:30':'2:00';
 var ter={id:'ter',short:'TER',name:'Terça',focus:'Corrida leve + remo intervalado',blocks:[RUNW,
-{l:'B',n:'Corrida',items:[{t:km(P([2,2,2.5,2,3,3.3]))+' leve',d:EASY}],logs:['Tempo da corrida']},
-{l:'C',n:'Remo — VO2',meta:rw[0]+' séries',SEQ:{r:rw[0],segs:[['Forte',rw[1]],['Leve',rw[4]]]},groups:[{g:rw[0]+' séries',items:[{t:rw[2]+' @ '+rw[3]+'/500 m'},{t:rs+' leve'}]}],logs:['Ritmo médio /500 m']},
-{l:'D',n:'Volta à calma',items:[{t:'3:00 remo leve'}]}]};
+{l:'B',n:'Corrida',items:[{t:km(P([2,2,2.2,2.5,2.7,3]))+' leve',d:EASY}],logs:['Tempo da corrida']},
+{l:'C',n:'Remo — VO2',meta:rw[0]+' séries',SEQ:{r:rw[0],segs:[['Forte',rw[1]],['Leve',rw[4]]]},groups:[{g:rw[0]+' séries',items:[{t:rw[2]+' @ '+rw[3]},{t:rs+' leve'}]}],logs:['Watts médios']},
+{l:'D',n:'Volta à calma',items:[{t:'3:00 remo leve'}]},
+{l:'E',n:'Abdômen',groups:[{g:'2 séries',items:[{t:'0:45 prancha no cotovelo'},{t:'15/15 side v-up'}]}]}]};
 // quarta
-var pu=P([4,4,4,3,4,4]),ro=P([3,3,3,2,3,3]);
-var ski=P([8,9,10,6,11,12]);
-var wb=P([null,[5,12],[5,15],[4,10],[4,20],[3,30]]);
+var pu=P([4,4,4,4,4,4]),ro=P([3,3,3,3,3,3]);
+var ski=P([8,9,10,10,11,12]);
+var wb=P([null,[5,12],[5,15],[4,20],[5,20],[3,30]]);
 var qua={id:'qua',short:'QUA',name:'Quarta',focus:'Superiores + ski + wall ball',blocks:[
 {l:'A',n:'Flexibilidade',items:FLEX_B},PREPUP,
 {l:'C',n:'Superset 1',meta:pu+' séries',items:[
@@ -2296,34 +2298,37 @@ var qua={id:'qua',short:'QUA',name:'Quarta',focus:'Superiores + ski + wall ball'
 {t:'Dumbbell bench press — '+ro+' × 8 a 10 ao mpp (2 RIR)',rest:'Pausa 1:15',sets:S(ro,10),repRange:[8,10]}]},
 {l:'E',n:'SkiErg — tiros',meta:ski+' séries',SEQ:{r:ski,segs:[['Forte',30],['Leve',90]]},groups:[{g:ski+' séries',items:[{t:'0:30 no ritmo do teste de 3 min, ou até 3 s/500 m mais rápido'},{t:'1:30 leve'}]}],logs:['Ritmo médio /500 m']},
 wb?{l:'F',n:'Wall ball',items:[{t:wb[0]+' × '+wb[1]+' wall balls @ 9 kg',rest:'Pausa 1:00'}]}
-:{l:'F',n:'Teste de wall ball',items:[{t:'Máximo de reps sem parar, até 100 @ 9 kg'}],logs:['Reps']}]};
+:{l:'F',n:'Teste de wall ball',items:[{t:'Máximo de reps sem parar, até 100 @ 9 kg'}],logs:['Reps']},
+{l:'G',n:'Abdômen',groups:[{g:'2 séries',items:[{t:'10 a 12 strict toes to bar'},{t:'20 hollow rocks'}]}]}]};
 // quinta
-var bk=P([[2,480],[3,480],[3,480],[2,480],[3,600],[3,600]]);
+var bk=P([[2,480],[3,480],[3,480],[3,540],[3,600],[3,600]]);
 var qui={id:'qui',short:'QUI',name:'Quinta',focus:'Corrida curta + limiar na bike',blocks:[RUNW,
-{l:'B',n:'Corrida',items:[{t:km(P([1.5,2,2.2,2,2.7,3.1]))+' leve',d:EASY}],logs:['Tempo da corrida']},
+{l:'B',n:'Corrida',items:[{t:km(P([1.5,1.8,2,2.2,2.5,2.7]))+' leve',d:EASY}],logs:['Tempo da corrida']},
 {l:'C',n:'Bike — limiar',meta:bk[0]+' séries',SEQ:{r:bk[0],segs:[['Limiar',bk[1]],['Leve',120]]},groups:[{g:bk[0]+' séries',items:[{t:(bk[1]/60)+':00 @ 160 a 170 bpm',d:'Bike erg ou air bike.'},{t:'2:00 leve'}]}],logs:['Watts médios']},
 {l:'D',n:'Abdômen',groups:[{g:'2 séries',items:[{t:'12/12 pallof press com elástico'},{t:'10 a 12 v-ups'}]}]}]};
 // sexta
-var pc=P([[4,'210 a 220'],[5,'215 a 225'],[5,'220 a 230'],[3,'205 a 215'],[5,'225 a 235'],[5,'225 a 235']]);
-var dl=P([4,4,4,3,4,4]), lc=P([3,3,3,2,3,3]);
-var sl=P([[5,'12,5 m',153,'1:30'],[6,'12,5 m',153,'1:30'],[4,'25 m',153,'2:00'],[4,'12,5 m',153,'1:30'],[5,'25 m',153,'2:00'],[3,'50 m',153,'3:00']]);
-var fc=P([[4,50],[5,50],[4,75],[3,50],[4,100],[5,100]]);
+var pc=P([[4,'205 a 215'],[5,'205 a 215'],[5,'210 a 220'],[5,'210 a 220'],[5,'215 a 225'],[5,'215 a 225']]);
+var dl=P([4,4,4,4,4,4]), lc=4;
+var sl=P([[5,'12,5 m',153,'1:30'],[6,'12,5 m',153,'1:30'],[4,'25 m',153,'2:00'],[5,'25 m',153,'2:00'],[6,'25 m',153,'2:00'],[3,'50 m',153,'2:00']]);
+var fc=P([[4,50],[5,50],[4,75],[5,75],[4,100],[5,100]]);
 var sex={id:'sex',short:'SEX',name:'Sexta',focus:'Power clean + deadlift + sled pull + farmers',blocks:[
-{l:'A',n:'Flexibilidade',items:FLEX_A},PREP,
-{l:'C',n:'Potência',items:[{t:'Power clean — '+pc[0]+' × 2 @ '+pc[1]+' lb',d:'Solte a barra entre as reps.',rest:'Pausa 1:30',sets:S(pc[0],2)}]},
+{l:'A',n:'Flexibilidade',items:FLEX_A},PREP2,
+{l:'C',n:'Potência',items:[{t:'Power clean — '+pc[0]+' × 2 a 3 @ '+pc[1]+' lb ao mpp',d:'Solte a barra entre as reps.',rest:'Pausa 1:30',sets:S(pc[0],3),repRange:[2,3]}]},
 {l:'D',n:'Força',items:[
 {t:'Deadlift — '+dl+' × 5 a 6 ao mpp (2 a 3 RIR)',rest:'Pausa 2:00',sets:S(dl,6),repRange:[5,6]},
 {t:'Rower leg curl — '+lc+' × 10 a 12',d:'Calcanhares no carrinho do remo, quadril elevado. Puxa o carrinho até o glúteo e volta devagar.',rest:'Pausa 1:00',sets:S(lc,12),repRange:[10,12]}]},
 {l:'E',n:'Sled pull',items:[{t:sl[0]+' × '+sl[1]+' @ '+sl[2]+' kg com o trenó',rest:'Pausa '+sl[3],log:1}]},
-{l:'F',n:'Farmers carry na subida',items:[{t:fc[0]+' × '+fc[1]+' m @ 2 × 32 kg',rest:'Pausa 1:15',log:1}]}]};
+{l:'F',n:'Farmers carry na subida',items:[{t:fc[0]+' × '+fc[1]+' m @ 2 × 32 kg',rest:'Pausa 1:15',log:1}]},
+{l:'G',n:'Abdômen',groups:[{g:'2 séries',items:[{t:'12 a 15 sit ups com anilha'},{t:'0:30/0:30 suitcase hold'}]}]}]};
 // sabado
-var lead=P([2.5,2.7,1,2.5,1.3,1.6]), mix=P([0,0,1,0,1,1]), rp=P([0,0,'4:50 a 5:00',0,'4:45 a 4:55','4:40 a 4:50']);
+var lead=P([2.5,2.7,0.9,2.9,1.1,1.4]), mix=P([0,0,1,0,1,1]), rp=P([0,0,'4:50 a 5:00',0,'4:45 a 4:55','4:40 a 4:50']);
 var st=['12,5 m de sled push @ 202 kg','20 m de burpee broad jump','25 m de sandbag lunge @ '+(w>=5?30:20)+' kg','20 wall balls @ 9 kg'];
 var sabB=[RUNW,{l:'B',n:'Corrida',items:[{t:km(lead)+' leve',d:EASY}],logs:['Tempo da corrida']}];
 if(w==1)sabB.push({l:'C',n:'Teste de lunge',items:[{t:'Pausa 5:00 depois da corrida'},{t:'100 m de sandbag lunge @ 30 kg, por tempo'}],logs:['Tempo']});
 if(w==2)sabB.push({l:'C',n:'Estações',meta:'3 séries',groups:[{g:'3 séries',items:[{t:'20 m de burpee broad jump'},{t:'25 m de sandbag lunge @ 20 kg'},{t:'15 wall balls @ 9 kg'},{t:'Pausa 1:30'}]}],logs:['Tempo total']});
 if(mix)sabB.push({l:'C',n:'Corrida depois das estações',meta:'4 blocos · pausa 1:30 entre eles',groups:st.map(function(x,k){return{g:'Bloco '+(k+1),items:[{t:x},{t:'500 m de corrida @ '+rp+'/km'}]}}),logs:['Tempo dos 4 trechos de 500 m']});
-sabB.push({l:'D',n:'Alongamentos',items:[{t:'1:00 panturrilha (leve) cada lado'},{t:'1:00 posterior de coxa cada lado'},{t:'1:00 couch stretch cada lado'},{t:'1:00 pigeon cada lado'}]});
+sabB.push({l:'D',n:'Abdômen',groups:[{g:'2 séries',items:[{t:'0:45 prancha no cotovelo'},{t:'10 a 12 v-ups'}]}]});
+sabB.push({l:'E',n:'Alongamentos',items:[{t:'1:00 panturrilha (leve) cada lado'},{t:'1:00 posterior de coxa cada lado'},{t:'1:00 couch stretch cada lado'},{t:'1:00 pigeon cada lado'}]});
 var sab={id:'sab',short:'SÁB',name:'Sábado',focus:w==1?'Corrida + teste de lunge':w==2?'Corrida + estações':mix?'Corrida depois das estações':'Corrida leve',blocks:sabB};
 return[seg,ter,qua,qui,sex,sab,{id:'dom',short:'DOM',name:'Domingo',focus:'Full rest',rest:true,blocks:[]}];
 }
@@ -3271,7 +3276,7 @@ st()[sid]=arr; save(); refreshVol(sid); refreshTargets(sid); syncDay(sid.split('
 var HIDAT=0;
 document.addEventListener('visibilitychange',function(){ if(document.hidden){ HIDAT=Date.now(); return; } if(isoOf(new Date())!==TODAY){ location.reload(); return; } if(HIDAT && Date.now()-HIDAT>30*60000 && S.day!==TODAY){ S.day=TODAY; save(); render(); } });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ pull(); if(S.tab==='treino') loadRes(S.day,true); } else if(Object.keys(RESQ).length){ flushRes(); } });
-var APP_VER='2026-12-29b';
+var APP_VER='2026-12-29d';
 (function checkVer(){ try{ fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var APP_VER='([^']+)'/); if(m && m[1]!==APP_VER){ location.replace(location.pathname+'?v='+m[1]); } }).catch(function(){}); }catch(e){} })();
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){ var m=t.match(/var APP_VER='([^']+)'/); if(m && m[1]!==APP_VER) location.replace(location.pathname+'?v='+m[1]); }).catch(function(){}); } });
 render();
